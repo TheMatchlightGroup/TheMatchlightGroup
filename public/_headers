@@ -1,0 +1,14 @@
+# Long cache for static assets (images, fonts) — they're versioned by path
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML: short cache, always revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Security headers
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

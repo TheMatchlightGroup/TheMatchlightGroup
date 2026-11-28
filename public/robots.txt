@@ -1,0 +1,14 @@
+# robots.txt — The Matchlight Group
+# https://www.thematchlightgroup.com
+
+# Welcome, search engines! Crawl freely.
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# Be polite — short crawl delay for less-friendly bots.
+Crawl-delay: 1
+
+# Where the sitemap lives:
+Sitemap: https://www.thematchlightgroup.com/sitemap.xml
