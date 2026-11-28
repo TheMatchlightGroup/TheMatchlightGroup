@@ -530,7 +530,7 @@ function PlanCard({ name, price, items, featured }) {
           ))}
         </ul>
         <div className="mt-6 rounded-xl bg-white/[0.05] p-3 text-[14px] text-white/70">
-          <strong className="text-white">+ $59/mo Keep It Lit care plan.</strong> Hosting, updates and a small change every month.
+          <strong className="text-white">+ $59/mo Keep It Lit care plan.</strong> Hosting, security, backups and a small change every month, plus custom photography when you need it.
         </div>
       </div>
     </div>
@@ -809,7 +809,7 @@ function Care() {
             <div className={`${display} mt-3 text-[48px] font-black text-white`}>$59<span className="text-[20px] text-white/50">/mo</span></div>
             <p className="mt-2 text-[15px] text-white/60">For every website we build. Cancel anytime.</p>
             <ul className="mt-6 flex-1 space-y-3">
-              {["Hosting and SSL, handled", "Security updates and backups", "Someone watching that it stays up", "One small change every month: text edits, photo swaps"].map((x) => (
+              {["Hosting and SSL, handled", "Security updates and backups", "Someone watching that it stays up", "One small change every month: text edits, photo swaps", "Custom photography sessions, available to care plan clients"].map((x) => (
                 <li key={x} className="flex gap-2.5 text-[16px] text-white/85"><Check className="mt-1 h-4 w-4 shrink-0 text-[#F05A28]" /> {x}</li>
               ))}
             </ul>
