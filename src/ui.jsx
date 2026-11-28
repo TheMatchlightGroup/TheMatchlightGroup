@@ -103,10 +103,10 @@ export function PhonePair({ a, b, alt }) {
 
 /* ---------------- Before / after slider ---------------- */
 
-export function BeforeAfter({ before, after, alt, ratio = "16/10" }) {
+export function BeforeAfter({ before, after, alt, ratio = "16/10", bare = false }) {
   const [pos, setPos] = useState(50)
   return (
-    <div className="relative w-full overflow-hidden rounded-[18px] border border-white/10 bg-[#111]" style={{ aspectRatio: ratio }}>
+    <div className={`relative w-full overflow-hidden bg-[#111] ${bare ? "" : "rounded-[18px] border border-white/10"}`} style={{ aspectRatio: ratio }}>
       <img src={after} alt={`${alt} — after`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
       <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
         <img src={before} alt={`${alt} — before`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />

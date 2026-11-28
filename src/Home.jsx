@@ -195,14 +195,40 @@ function Doors() {
 /* GSS FLAGSHIP                                                        */
 /* =================================================================== */
 
+function Browser({ url, children }) {
+  return (
+    <div className="overflow-hidden rounded-[18px] border border-white/10 bg-[#111] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]">
+      <div className="flex items-center gap-3 border-b border-white/10 bg-[#1a1a1a] px-4 py-2.5">
+        <div className="flex gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+        </div>
+        <div className="min-w-0 flex-1 truncate rounded-full bg-black/40 px-3 py-1 text-center text-[12px] text-white/50">{url}</div>
+      </div>
+      {children}
+    </div>
+  )
+}
+
+function Chapter({ n, title, children, visual, wide = false }) {
+  return (
+    <div className="relative pl-10 sm:pl-14">
+      <div className={wide ? "" : "grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12"}>
+        <Reveal className="relative min-w-0">
+          <div className="absolute -left-10 top-0 flex h-8 w-8 items-center justify-center rounded-full text-[13px] font-black text-white sm:-left-14 sm:h-10 sm:w-10 sm:text-[15px]" style={{ backgroundImage: FLAME }}>
+            {n}
+          </div>
+          <h3 className={`${display} pt-0.5 text-[clamp(22px,5.5vw,30px)] font-black uppercase leading-tight text-white sm:pt-1`}>{title}</h3>
+          <div className="mt-3 max-w-xl space-y-3 text-[16px] leading-7 text-white/70">{children}</div>
+        </Reveal>
+        <Reveal delay={0.08} className={`min-w-0 -ml-10 sm:-ml-14 ${wide ? "mt-8" : "lg:ml-0"}`}>{visual}</Reveal>
+      </div>
+    </div>
+  )
+}
+
 function GSS() {
-  const items = [
-    { label: "The website", compare: [W + "gss/gss-old-site.webp", W + "gss/gss-new-site.webp"], alt: "Gas Station Supply website", caption: "From a Yellow Pages ad squeezed into a browser to the Mid-Atlantic's premier petroleum equipment supplier. Drag to compare." },
-    { label: "The fleet", compare: [W + "gss/gss-old-truck.webp", W + "gss/gss-new-truck.webp"], ratio: "4/3", alt: "Gas Station Supply truck", caption: "A logo isn't a brand until it's on the truck. Every truck is now a moving billboard across four states." },
-    { label: "The headquarters", src: W + "gss/gss-mural-passion.webp", fit: "cover", pos: "center", caption: "Painted on the wall of the Lynchburg headquarters: “Passion is our fuel.” Seventy years of family history employees walk past every morning." },
-    { label: "The mobile door", src: W + "gss/gss-scrlsite.webp", ratio: "16/10", caption: "A thumb-first SCRLsite for customers on a job site: what you do, how close you are, why to trust you, how to call." },
-    { label: "The parent brand", src: W + "gss/gss-5parkwood-lockup.webp", ratio: "16/10", fit: "contain", caption: "When the family business grew up, parent company 5 Parkwood Inc. got a clean lockup of its own." },
-  ]
   return (
     <Section id="work">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
@@ -232,9 +258,83 @@ function GSS() {
           <img src={W + "gss/isometric.webp"} alt="Illustrated isometric of the Gas Station Supply brand world" loading="lazy" className="w-full rounded-2xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.7)] ring-1 ring-white/10" />
         </Reveal>
       </div>
-      <Reveal delay={0.1} className="mt-14">
-        <Gallery items={items} label="Gas Station Supply work" />
-      </Reveal>
+
+      <div className="relative mt-20 space-y-20 sm:mt-24 sm:space-y-28">
+        <div className="pointer-events-none absolute bottom-0 left-[15px] top-2 hidden w-px opacity-40 sm:left-[19px]" style={{ backgroundImage: "linear-gradient(#C0203A,#F5A623,transparent)" }} />
+
+        <Chapter
+          n="1"
+          wide
+          title={<>The front door. <Flame>Finally open.</Flame></>}
+          visual={
+            <Browser url="gasstationsupply.net">
+              <BeforeAfter before={W + "gss/gss-old-site-2x.webp"} after={W + "gss/gss-new-site-2x.webp"} alt="Gas Station Supply website" ratio="2400/1314" bare />
+            </Browser>
+          }
+        >
+          <p>
+            The old site looked like a Yellow Pages ad squeezed into a browser. The new one leads with what GSS actually
+            is, the region's premier petroleum equipment supplier, with trust signals up top and the phone number never
+            more than a thumb away.
+          </p>
+          <p className="text-[14px] text-white/45">Drag the handle to compare.</p>
+        </Chapter>
+
+        <Chapter
+          n="2"
+          title="The fleet."
+          visual={<BeforeAfter before={W + "gss/gss-old-truck.webp"} after={W + "gss/gss-new-truck.webp"} alt="Gas Station Supply service truck" ratio="4/3" />}
+        >
+          <p>
+            A logo isn't a brand until it's on the truck. We paired the shield with the company's clearest line, “The
+            Mid-Atlantic's premier petroleum equipment supplier,” and turned every service truck into a moving billboard
+            across four states.
+          </p>
+        </Chapter>
+
+        <Chapter
+          n="3"
+          title="The headquarters."
+          visual={
+            <div className="grid grid-cols-1 gap-3">
+              <img src={W + "gss/gss-mural-passion.webp"} alt="“Passion is our fuel” mural at Gas Station Supply headquarters" loading="lazy" className="w-full rounded-[18px] border border-white/10" />
+              <img src={W + "gss/gss-mural-pumps.webp"} alt="Mural showing a century of gas pump design" loading="lazy" className="w-full rounded-[18px] border border-white/10" />
+            </div>
+          }
+        >
+          <p>
+            Seventy years of family history, turned into walls employees walk past every morning and customers see when
+            they pull in. “Passion is our fuel” isn't a poster in a break room. It's the lobby.
+          </p>
+        </Chapter>
+
+        <Chapter
+          n="4"
+          title="The mobile door."
+          visual={
+            <div className="relative flex justify-center py-4">
+              <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25 blur-[70px]" style={{ backgroundImage: FLAME }} />
+              <Phone src={W + "gss/gss-scrlsite.webp"} alt="Gas Station Supply SCRLsite on a phone" className="relative" width="w-[210px] sm:w-[240px]" />
+            </div>
+          }
+        >
+          <p>
+            Customers find GSS from a job site, on a phone, in a hurry. Alongside the full site we built a SCRLsite that
+            answers the four questions they're really asking: what you do, where you are, why to trust you, and how to call.
+          </p>
+        </Chapter>
+
+        <Chapter
+          n="5"
+          title={<>The parent brand. <Flame>Same family, new name.</Flame></>}
+          visual={<img src={W + "gss/gss-5parkwood-lockup.webp"} alt="Gas Station Supply, a 5 Parkwood Inc. company, lockup" loading="lazy" className="mx-auto w-full max-w-[460px]" />}
+        >
+          <p>
+            Parent company 5 Parkwood Inc. had the GSS shield doing double duty. A clean lockup lets the holding company
+            stand on its own without competing with the brand customers already know.
+          </p>
+        </Chapter>
+      </div>
     </Section>
   )
 }
