@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react"
 import { ArrowRight, ArrowUpRight, Check, Flame as FlameIcon, Mail, Minus, Plus } from "lucide-react"
 import {
   BeforeAfter, CALL_URL, display, Eyebrow, FLAME, Flame, Gallery, GhostButton, H2, Nav, Phone, PhonePair,
-  PrimaryButton, PulseStyles, Reveal,
+  PrimaryButton, PulseStyles, Reveal, rs,
 } from "./ui.jsx"
 
 const W = "/work/"
@@ -57,13 +57,14 @@ function Hero() {
 
         <div className="relative mx-auto aspect-[5/4] w-full max-w-[560px] min-w-0">
           <motion.img
-            src={W + "gss/gss-new-truck.webp"}
+            {...rs(W + "gss/gss-new-truck.webp")}
+            fetchPriority="high"
             alt="Gas Station Supply truck in the new fleet livery"
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.6 }}
             className="absolute left-0 top-0 w-[72%] rotate-[-3deg] rounded-2xl object-cover shadow-[0_30px_60px_-15px_rgba(0,0,0,0.7)] ring-1 ring-white/10"
           />
           <motion.img
-            src={W + "selah/mockup.webp"}
+            {...rs(W + "selah/mockup.webp", "half")}
             alt="Selah Integrative Health logo, pressed into paper"
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.6 }}
             className="absolute bottom-[2%] left-[6%] w-[52%] rotate-[2deg] rounded-2xl object-cover shadow-[0_30px_60px_-15px_rgba(0,0,0,0.7)] ring-1 ring-white/10"
@@ -255,7 +256,7 @@ function GSS() {
           </div>
         </Reveal>
         <Reveal delay={0.1} className="mx-auto w-full max-w-[380px] min-w-0">
-          <img src={W + "gss/isometric.webp"} alt="Illustrated isometric of the Gas Station Supply brand world" loading="lazy" className="w-full rounded-2xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.7)] ring-1 ring-white/10" />
+          <img {...rs(W + "gss/isometric.webp", "full")} alt="Illustrated isometric of the Gas Station Supply brand world" loading="lazy" className="w-full rounded-2xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.7)] ring-1 ring-white/10" />
         </Reveal>
       </div>
 
@@ -297,8 +298,8 @@ function GSS() {
           title="The headquarters."
           visual={
             <div className="grid grid-cols-1 gap-3">
-              <img src={W + "gss/gss-mural-passion.webp"} alt="“Passion is our fuel” mural at Gas Station Supply headquarters" loading="lazy" className="w-full rounded-[18px] border border-white/10" />
-              <img src={W + "gss/gss-mural-pumps.webp"} alt="Mural showing a century of gas pump design" loading="lazy" className="w-full rounded-[18px] border border-white/10" />
+              <img {...rs(W + "gss/gss-mural-passion.webp", "full")} alt="“Passion is our fuel” mural at Gas Station Supply headquarters" loading="lazy" className="w-full rounded-[18px] border border-white/10" />
+              <img {...rs(W + "gss/gss-mural-pumps.webp", "full")} alt="Mural showing a century of gas pump design" loading="lazy" className="w-full rounded-[18px] border border-white/10" />
             </div>
           }
         >
@@ -327,7 +328,7 @@ function GSS() {
         <Chapter
           n="5"
           title={<>The parent brand. <Flame>Same family, new name.</Flame></>}
-          visual={<img src={W + "gss/gss-5parkwood-lockup.webp"} alt="Gas Station Supply, a 5 Parkwood Inc. company, lockup" loading="lazy" className="mx-auto w-full max-w-[460px]" />}
+          visual={<img {...rs(W + "gss/gss-5parkwood-lockup.webp", "full")} alt="Gas Station Supply, a 5 Parkwood Inc. company, lockup" loading="lazy" className="mx-auto w-full max-w-[460px]" />}
         >
           <p>
             Parent company 5 Parkwood Inc. had the GSS shield doing double duty. A clean lockup lets the holding company
@@ -567,11 +568,11 @@ function MiniPhone({ src, alt }) {
 function SiteShot({ site, sizes }) {
   const b = `${W}built/${site.img}`
   return (
-    <div className="relative pb-[7%] pr-[3%]">
+    <div className="relative pb-[9%] pr-[3%] sm:pb-[7%]">
       <Browser url={site.domain}>
         <img src={`${b}-desk-720.webp`} srcSet={`${b}-desk-720.webp 720w, ${b}-desk-1200.webp 1200w`} sizes={sizes} alt={`${site.name} website on a desktop`} decoding="async" width={1200} height={750} className="block aspect-[16/10] w-full bg-[#1c1c1c] object-cover object-top transition duration-500 group-hover:scale-[1.015]" />
       </Browser>
-      <div className="absolute bottom-0 right-0 w-[21%] transition duration-500 group-hover:-translate-y-1.5">
+      <div className="absolute bottom-0 right-0 w-[25%] transition sm:w-[21%] duration-500 group-hover:-translate-y-1.5">
         <MiniPhone src={`${b}-phone-300.webp`} alt={`${site.name} website on a phone`} />
       </div>
     </div>
@@ -782,10 +783,10 @@ function Brand() {
         </div>
         <AnimatePresence mode="wait">
           <motion.div key={name} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="relative mt-5 overflow-hidden rounded-[18px] border border-white/10 bg-white">
-            <img src={`${W}brand/${after}.webp`} alt={`${name}: the new brand system`} loading="lazy" className="block aspect-[16/10] w-full object-cover" />
+            <img {...rs(`${W}brand/${after}.webp`, "full")} alt={`${name}: the new brand system`} loading="lazy" className="block aspect-[16/10] w-full object-cover" />
             <div className="absolute bottom-3 left-3 w-[32%] max-w-[180px] rounded-xl bg-white p-2 shadow-xl ring-1 ring-black/10 sm:bottom-5 sm:left-5">
               <div className="mb-1 text-[12px] font-bold uppercase tracking-wider text-slate-500">Before</div>
-              <img src={`${W}brand/${before}.webp`} alt={`${name}: the old logo`} loading="lazy" className="aspect-square w-full object-contain" />
+              <img {...rs(`${W}brand/${before}.webp`, "half")} alt={`${name}: the old logo`} loading="lazy" className="aspect-square w-full object-contain" />
             </div>
           </motion.div>
         </AnimatePresence>
@@ -806,9 +807,9 @@ function Brand() {
             </p>
           </div>
           <div className="grid min-w-0 grid-cols-2 gap-3">
-            <img src={W + "loveheals/graffiti.webp"} alt="Love Heals graffiti logo" loading="lazy" className="aspect-square w-full rounded-xl object-cover" />
-            <img src={W + "loveheals/hoodie.webp"} alt="Love Heals hoodie back print" loading="lazy" className="aspect-square w-full rounded-xl object-cover" />
-            <img src={W + "sites/loveheals-desk.webp"} alt="Love Heals website" loading="lazy" className="col-span-2 aspect-[16/9] w-full rounded-xl object-cover object-top" />
+            <img {...rs(W + "loveheals/graffiti.webp", "half")} alt="Love Heals graffiti logo" loading="lazy" className="aspect-square w-full rounded-xl object-cover" />
+            <img {...rs(W + "loveheals/hoodie.webp", "half")} alt="Love Heals hoodie back print" loading="lazy" className="aspect-square w-full rounded-xl object-cover" />
+            <img {...rs(W + "sites/loveheals-desk.webp", "card")} alt="Love Heals website" loading="lazy" className="col-span-2 aspect-[16/9] w-full rounded-xl object-cover object-top" />
           </div>
         </div>
       </Reveal>
@@ -818,7 +819,7 @@ function Brand() {
           <div className="mb-4 text-[12px] font-bold uppercase tracking-[0.22em] text-white/45">Print, packaging & signage</div>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {portfolio.map(([n, alt]) => (
-              <li key={n}><img src={`${W}portfolio/portfolio-${n}.webp`} alt={alt} loading="lazy" className="aspect-square w-full rounded-xl object-cover" /></li>
+              <li key={n}><img {...rs(`${W}portfolio/portfolio-${n}.webp`, "half")} alt={alt} loading="lazy" className="aspect-square w-full rounded-xl object-cover" /></li>
             ))}
           </ul>
         </div>
@@ -1038,7 +1039,7 @@ function Community() {
   const cards = [
     { img: W + "sites/cvabc-flyer.webp", t: "Community Champions", s: "Central Virginia Business Coalition", d: "A back-to-school fair celebrating the organizations that help local families thrive. Flyer and event site.", href: null },
     { img: W + "loveheals/logo.webp", t: "Love Heals", s: "Lynchburg", d: "Live music and real stories for families walking through hardship. Brand, merch and a front door to their app.", href: null },
-    { img: W + "built/ih-desk.webp", t: "Intelligent Harvest", s: "Our founder's agtech company", d: "Greenhouses that grow food for their towns with heat data centers throw away. Brand, sites and the team's whole app suite.", href: "https://intelligentharvest.us" },
+    { img: W + "built/ih-card.webp", t: "Intelligent Harvest", s: "Our founder's agtech company", d: "Greenhouses that grow food for their towns with heat data centers throw away. Brand, sites and the team's whole app suite.", href: "https://intelligentharvest.us" },
     { img: W + "community/asc-desk.webp", t: "Arts Sustainability Coalition", s: "A living wage for artists", d: "Pay transparency and fair-pay advocacy for working singers and artists. Identity and site.", href: "https://sustainablearts.org" },
   ]
   return (
@@ -1059,7 +1060,7 @@ function Community() {
             <Reveal key={c.t} delay={i * 0.06}>
               <Tag {...(c.href ? { href: c.href, target: "_blank", rel: "noopener noreferrer" } : {})} className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] ${c.href ? "transition hover:border-[#F05A28]/60" : ""}`}>
                 {c.img ? (
-                  <img src={c.img} alt={c.t} loading="lazy" className="aspect-[4/3] w-full bg-black object-cover object-top" />
+                  <img {...rs(c.img, "card")} alt={c.t} loading="lazy" className="aspect-[4/3] w-full bg-black object-cover object-top" />
                 ) : (
                   <div className="relative flex aspect-[4/3] w-full items-end p-5" style={{ backgroundImage: FLAME }}>
                     <div className="absolute inset-0 bg-black/45" />
@@ -1139,7 +1140,7 @@ function Founder() {
     <Section id="about">
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <Reveal className="mx-auto w-full max-w-[420px] min-w-0">
-          <img src={W + "matchlight/andrew.webp"} alt="Andrew Potter, founder of The Matchlight Group" loading="lazy" className="w-full rounded-3xl object-cover shadow-[0_30px_60px_-15px_rgba(0,0,0,0.7)] ring-1 ring-white/10" />
+          <img {...rs(W + "matchlight/andrew.webp", "full")} alt="Andrew Potter, founder of The Matchlight Group" loading="lazy" className="w-full rounded-3xl object-cover shadow-[0_30px_60px_-15px_rgba(0,0,0,0.7)] ring-1 ring-white/10" />
         </Reveal>
         <Reveal delay={0.08} className="min-w-0">
           <Eyebrow>A note from the founder</Eyebrow>

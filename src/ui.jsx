@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
+import META from "./imgmeta.json"
 import { ArrowRight, ChevronLeft, ChevronRight, Menu, X } from "lucide-react"
 
 /* Matchlight Brand Guidelines, Edition 01
@@ -8,6 +9,18 @@ import { ArrowRight, ChevronLeft, ChevronRight, Menu, X } from "lucide-react"
 
 export const FLAME = "linear-gradient(90deg,#6B1F6A 0%,#C0203A 30%,#E41C23 50%,#F05A28 72%,#F5A623 100%)"
 export const display = "font-['Montserrat']"
+/* Phone-sized copies of the work images. imgmeta.json lists every image that has one. */
+const SIZES = {
+  full: "(max-width: 640px) 60vw, 1200px",
+  card: "(max-width: 640px) 60vw, 400px",
+  half: "(max-width: 640px) 45vw, 400px",
+  phone: "(max-width: 640px) 135px, 220px",
+}
+export function rs(src, kind = "full") {
+  const m = META[src]
+  return m ? { src, srcSet: `${m.sm} ${m.smw}w, ${src} ${m.w}w`, sizes: SIZES[kind] } : { src }
+}
+
 export const CALL_URL = "https://calendly.com/thematchlightgroup/matchlight-meet"
 
 export function Flame({ children }) {
@@ -86,7 +99,7 @@ export function Phone({ src, alt, className = "", width = "w-[150px] sm:w-[200px
   return (
     <div className={`relative shrink-0 rounded-[30px] bg-[#0b0b0b] p-[7px] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.75)] ring-1 ring-white/15 sm:rounded-[38px] sm:p-[9px] ${width} ${className}`}>
       <div className="absolute left-1/2 top-[12px] z-10 h-[14px] w-[56px] -translate-x-1/2 rounded-full bg-black sm:top-[15px] sm:h-[18px] sm:w-[72px]" />
-      <img src={src} alt={alt} loading="lazy" width={600} height={1298} className="block aspect-[390/844] w-full rounded-[24px] object-cover object-top sm:rounded-[30px]" />
+      <img {...rs(src, "phone")} alt={alt} loading="lazy" decoding="async" width={600} height={1298} className="block aspect-[390/844] w-full rounded-[24px] object-cover object-top sm:rounded-[30px]" />
     </div>
   )
 }
@@ -107,9 +120,9 @@ export function BeforeAfter({ before, after, alt, ratio = "16/10", bare = false 
   const [pos, setPos] = useState(50)
   return (
     <div className={`relative w-full overflow-hidden bg-[#111] ${bare ? "" : "rounded-[18px] border border-white/10"}`} style={{ aspectRatio: ratio }}>
-      <img src={after} alt={`${alt} — after`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
+      <img {...rs(after)} alt={`${alt} — after`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
       <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-        <img src={before} alt={`${alt} — before`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
+        <img {...rs(before)} alt={`${alt} — before`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
       </div>
       <div className="pointer-events-none absolute inset-y-0 w-[3px] -translate-x-1/2 bg-white shadow-[0_0_12px_rgba(0,0,0,0.6)]" style={{ left: `${pos}%` }}>
         <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-white shadow-lg" style={{ backgroundImage: FLAME }}>
@@ -173,7 +186,7 @@ export function Gallery({ items, label, light = false }) {
           <AnimatePresence mode="wait">
             <motion.img
               key={cur.src}
-              src={cur.src}
+              {...rs(cur.src)}
               alt={cur.alt || cur.label}
               loading="lazy"
               initial={{ opacity: 0 }}
