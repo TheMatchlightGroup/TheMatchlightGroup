@@ -1,0 +1,542 @@
+{
+"/work/apps/ih-m1.webp": {
+"w": 600,
+"sm": "/work/apps/ih-m1.sm.webp",
+"smw": 420
+},
+"/work/apps/lf-m1.webp": {
+"w": 600,
+"sm": "/work/apps/lf-m1.sm.webp",
+"smw": 420
+},
+"/work/apps/sapps-calendar.webp": {
+"w": 1600,
+"sm": "/work/apps/sapps-calendar.sm.webp",
+"smw": 828
+},
+"/work/apps/sapps-m1.webp": {
+"w": 600,
+"sm": "/work/apps/sapps-m1.sm.webp",
+"smw": 420
+},
+"/work/apps/sdg-m1.webp": {
+"w": 600,
+"sm": "/work/apps/sdg-m1.sm.webp",
+"smw": 420
+},
+"/work/apps/sdg-wheel.webp": {
+"w": 1600,
+"sm": "/work/apps/sdg-wheel.sm.webp",
+"smw": 828
+},
+"/work/brand/after_docpay.webp": {
+"w": 1600,
+"sm": "/work/brand/after_docpay.sm.webp",
+"smw": 828
+},
+"/work/brand/after_foster.webp": {
+"w": 1600,
+"sm": "/work/brand/after_foster.sm.webp",
+"smw": 828
+},
+"/work/brand/after_leals.webp": {
+"w": 1581,
+"sm": "/work/brand/after_leals.sm.webp",
+"smw": 828
+},
+"/work/brand/after_zink.webp": {
+"w": 1581,
+"sm": "/work/brand/after_zink.sm.webp",
+"smw": 828
+},
+"/work/built/ih-desk.webp": {
+"w": 1194,
+"sm": "/work/built/ih-desk.sm.webp",
+"smw": 828
+},
+"/work/built/ih-doors.webp": {
+"w": 1280,
+"sm": "/work/built/ih-doors.sm.webp",
+"smw": 828
+},
+"/work/built/ih-how.webp": {
+"w": 1280,
+"sm": "/work/built/ih-how.sm.webp",
+"smw": 828
+},
+"/work/built/ih-m1.webp": {
+"w": 600,
+"sm": "/work/built/ih-m1.sm.webp",
+"smw": 420
+},
+"/work/built/ih-m2.webp": {
+"w": 600,
+"sm": "/work/built/ih-m2.sm.webp",
+"smw": 420
+},
+"/work/built/ih-town.webp": {
+"w": 1280,
+"sm": "/work/built/ih-town.sm.webp",
+"smw": 828
+},
+"/work/community/asc-desk.webp": {
+"w": 1200,
+"sm": "/work/community/asc-desk.sm.webp",
+"smw": 828
+},
+"/work/community/asc-m1.webp": {
+"w": 555,
+"sm": "/work/community/asc-m1.sm.webp",
+"smw": 420
+},
+"/work/community/ih-desk.webp": {
+"w": 1200,
+"sm": "/work/community/ih-desk.sm.webp",
+"smw": 828
+},
+"/work/community/ih-m1.webp": {
+"w": 555,
+"sm": "/work/community/ih-m1.sm.webp",
+"smw": 420
+},
+"/work/delicias/brand-guide.webp": {
+"w": 1440,
+"sm": "/work/delicias/brand-guide.sm.webp",
+"smw": 828
+},
+"/work/delicias/cover-a.webp": {
+"w": 1600,
+"sm": "/work/delicias/cover-a.sm.webp",
+"smw": 828
+},
+"/work/delicias/cover-c.webp": {
+"w": 1600,
+"sm": "/work/delicias/cover-c.sm.webp",
+"smw": 828
+},
+"/work/delicias/covers.webp": {
+"w": 1600,
+"sm": "/work/delicias/covers.sm.webp",
+"smw": 828
+},
+"/work/delicias/food-1.webp": {
+"w": 1600,
+"sm": "/work/delicias/food-1.sm.webp",
+"smw": 828
+},
+"/work/delicias/food-2.webp": {
+"w": 1600,
+"sm": "/work/delicias/food-2.sm.webp",
+"smw": 828
+},
+"/work/delicias/food-3.webp": {
+"w": 1600,
+"sm": "/work/delicias/food-3.sm.webp",
+"smw": 828
+},
+"/work/delicias/menu-pages.webp": {
+"w": 1456,
+"sm": "/work/delicias/menu-pages.sm.webp",
+"smw": 828
+},
+"/work/gss/gss-5parkwood-lockup.webp": {
+"w": 1138,
+"sm": "/work/gss/gss-5parkwood-lockup.sm.webp",
+"smw": 828
+},
+"/work/gss/gss-mural-passion.webp": {
+"w": 1090,
+"sm": "/work/gss/gss-mural-passion.sm.webp",
+"smw": 828
+},
+"/work/gss/gss-mural-pumps.webp": {
+"w": 1200,
+"sm": "/work/gss/gss-mural-pumps.sm.webp",
+"smw": 828
+},
+"/work/gss/gss-new-site-2x.webp": {
+"w": 2400,
+"sm": "/work/gss/gss-new-site-2x.sm.webp",
+"smw": 828
+},
+"/work/gss/gss-new-truck.webp": {
+"w": 1200,
+"sm": "/work/gss/gss-new-truck.sm.webp",
+"smw": 828
+},
+"/work/gss/gss-old-site-2x.webp": {
+"w": 2400,
+"sm": "/work/gss/gss-old-site-2x.sm.webp",
+"smw": 828
+},
+"/work/gss/gss-old-truck.webp": {
+"w": 1200,
+"sm": "/work/gss/gss-old-truck.sm.webp",
+"smw": 828
+},
+"/work/gss/gss-scrlsite.webp": {
+"w": 700,
+"sm": "/work/gss/gss-scrlsite.sm.webp",
+"smw": 420
+},
+"/work/lf/cindy-1.webp": {
+"w": 1200,
+"sm": "/work/lf/cindy-1.sm.webp",
+"smw": 828
+},
+"/work/lf/cindy-2.webp": {
+"w": 1200,
+"sm": "/work/lf/cindy-2.sm.webp",
+"smw": 828
+},
+"/work/lf/cindy-3.webp": {
+"w": 1200,
+"sm": "/work/lf/cindy-3.sm.webp",
+"smw": 828
+},
+"/work/lf/crm-emails.webp": {
+"w": 1600,
+"sm": "/work/lf/crm-emails.sm.webp",
+"smw": 828
+},
+"/work/lf/crm.webp": {
+"w": 1600,
+"sm": "/work/lf/crm.sm.webp",
+"smw": 828
+},
+"/work/lf/m1.webp": {
+"w": 600,
+"sm": "/work/lf/m1.sm.webp",
+"smw": 420
+},
+"/work/lf/m2.webp": {
+"w": 600,
+"sm": "/work/lf/m2.sm.webp",
+"smw": 420
+},
+"/work/lf/site-desktop-2.webp": {
+"w": 1440,
+"sm": "/work/lf/site-desktop-2.sm.webp",
+"smw": 828
+},
+"/work/lf/site-desktop.webp": {
+"w": 1440,
+"sm": "/work/lf/site-desktop.sm.webp",
+"smw": 828
+},
+"/work/loveheals/graffiti.webp": {
+"w": 1200,
+"sm": "/work/loveheals/graffiti.sm.webp",
+"smw": 828
+},
+"/work/loveheals/hoodie.webp": {
+"w": 1200,
+"sm": "/work/loveheals/hoodie.sm.webp",
+"smw": 828
+},
+"/work/matchlight/andrew.webp": {
+"w": 1000,
+"sm": "/work/matchlight/andrew.sm.webp",
+"smw": 828
+},
+"/work/matchlight/card.webp": {
+"w": 1281,
+"sm": "/work/matchlight/card.sm.webp",
+"smw": 828
+},
+"/work/matchlight/folder.webp": {
+"w": 1600,
+"sm": "/work/matchlight/folder.sm.webp",
+"smw": 828
+},
+"/work/matchlight/letterhead.webp": {
+"w": 1600,
+"sm": "/work/matchlight/letterhead.sm.webp",
+"smw": 828
+},
+"/work/mba/brand.webp": {
+"w": 1440,
+"sm": "/work/mba/brand.sm.webp",
+"smw": 828
+},
+"/work/mba/cal.webp": {
+"w": 1440,
+"sm": "/work/mba/cal.sm.webp",
+"smw": 828
+},
+"/work/mba/clingA.webp": {
+"w": 1440,
+"sm": "/work/mba/clingA.sm.webp",
+"smw": 828
+},
+"/work/mba/clingB.webp": {
+"w": 1440,
+"sm": "/work/mba/clingB.sm.webp",
+"smw": 828
+},
+"/work/mba/m1.webp": {
+"w": 600,
+"sm": "/work/mba/m1.sm.webp",
+"smw": 420
+},
+"/work/mba/m2.webp": {
+"w": 600,
+"sm": "/work/mba/m2.sm.webp",
+"smw": 420
+},
+"/work/mba/radio.webp": {
+"w": 1440,
+"sm": "/work/mba/radio.sm.webp",
+"smw": 828
+},
+"/work/mba/site.webp": {
+"w": 1440,
+"sm": "/work/mba/site.sm.webp",
+"smw": 828
+},
+"/work/portfolio/portfolio-01.webp": {
+"w": 1200,
+"sm": "/work/portfolio/portfolio-01.sm.webp",
+"smw": 828
+},
+"/work/portfolio/portfolio-02.webp": {
+"w": 1200,
+"sm": "/work/portfolio/portfolio-02.sm.webp",
+"smw": 828
+},
+"/work/portfolio/portfolio-03.webp": {
+"w": 1200,
+"sm": "/work/portfolio/portfolio-03.sm.webp",
+"smw": 828
+},
+"/work/portfolio/portfolio-04.webp": {
+"w": 1200,
+"sm": "/work/portfolio/portfolio-04.sm.webp",
+"smw": 828
+},
+"/work/portfolio/portfolio-05.webp": {
+"w": 1200,
+"sm": "/work/portfolio/portfolio-05.sm.webp",
+"smw": 828
+},
+"/work/portfolio/portfolio-06.webp": {
+"w": 1200,
+"sm": "/work/portfolio/portfolio-06.sm.webp",
+"smw": 828
+},
+"/work/portfolio/portfolio-07.webp": {
+"w": 1200,
+"sm": "/work/portfolio/portfolio-07.sm.webp",
+"smw": 828
+},
+"/work/portfolio/portfolio-08.webp": {
+"w": 1200,
+"sm": "/work/portfolio/portfolio-08.sm.webp",
+"smw": 828
+},
+"/work/portfolio/portfolio-09.webp": {
+"w": 1200,
+"sm": "/work/portfolio/portfolio-09.sm.webp",
+"smw": 828
+},
+"/work/portfolio/portfolio-10.webp": {
+"w": 1200,
+"sm": "/work/portfolio/portfolio-10.sm.webp",
+"smw": 828
+},
+"/work/portfolio/portfolio-11.webp": {
+"w": 1200,
+"sm": "/work/portfolio/portfolio-11.sm.webp",
+"smw": 828
+},
+"/work/portfolio/portfolio-12.webp": {
+"w": 1200,
+"sm": "/work/portfolio/portfolio-12.sm.webp",
+"smw": 828
+},
+"/work/portfolio/portfolio-13.webp": {
+"w": 1200,
+"sm": "/work/portfolio/portfolio-13.sm.webp",
+"smw": 828
+},
+"/work/portfolio/portfolio-14.webp": {
+"w": 1200,
+"sm": "/work/portfolio/portfolio-14.sm.webp",
+"smw": 828
+},
+"/work/scrlsite/scrl-1.webp": {
+"w": 900,
+"sm": "/work/scrlsite/scrl-1.sm.webp",
+"smw": 420
+},
+"/work/scrlsite/scrl-2.webp": {
+"w": 900,
+"sm": "/work/scrlsite/scrl-2.sm.webp",
+"smw": 420
+},
+"/work/scrlsite/scrl-3.webp": {
+"w": 900,
+"sm": "/work/scrlsite/scrl-3.sm.webp",
+"smw": 420
+},
+"/work/scrlsite/scrl-4.webp": {
+"w": 900,
+"sm": "/work/scrlsite/scrl-4.sm.webp",
+"smw": 420
+},
+"/work/selah/before.webp": {
+"w": 1600,
+"sm": "/work/selah/before.sm.webp",
+"smw": 828
+},
+"/work/selah/cards.webp": {
+"w": 1600,
+"sm": "/work/selah/cards.sm.webp",
+"smw": 828
+},
+"/work/selah/guide-color.webp": {
+"w": 1467,
+"sm": "/work/selah/guide-color.sm.webp",
+"smw": 828
+},
+"/work/selah/guide-cover.webp": {
+"w": 1467,
+"sm": "/work/selah/guide-cover.sm.webp",
+"smw": 828
+},
+"/work/selah/guide-logo.webp": {
+"w": 1467,
+"sm": "/work/selah/guide-logo.sm.webp",
+"smw": 828
+},
+"/work/selah/guide-stationery.webp": {
+"w": 1467,
+"sm": "/work/selah/guide-stationery.sm.webp",
+"smw": 828
+},
+"/work/selah/guide-type.webp": {
+"w": 1467,
+"sm": "/work/selah/guide-type.sm.webp",
+"smw": 828
+},
+"/work/selah/guide-variations.webp": {
+"w": 1467,
+"sm": "/work/selah/guide-variations.sm.webp",
+"smw": 828
+},
+"/work/selah/letterhead.webp": {
+"w": 1600,
+"sm": "/work/selah/letterhead.sm.webp",
+"smw": 828
+},
+"/work/selah/mockup.webp": {
+"w": 1500,
+"sm": "/work/selah/mockup.sm.webp",
+"smw": 600
+},
+"/work/selah/social.webp": {
+"w": 1600,
+"sm": "/work/selah/social.sm.webp",
+"smw": 828
+},
+"/work/sites/aw-desk.webp": {
+"w": 1440,
+"sm": "/work/sites/aw-desk.sm.webp",
+"smw": 828
+},
+"/work/sites/aw-m1.webp": {
+"w": 600,
+"sm": "/work/sites/aw-m1.sm.webp",
+"smw": 420
+},
+"/work/sites/aw-m2.webp": {
+"w": 600,
+"sm": "/work/sites/aw-m2.sm.webp",
+"smw": 420
+},
+"/work/sites/backdraft-1.webp": {
+"w": 1154,
+"sm": "/work/sites/backdraft-1.sm.webp",
+"smw": 828
+},
+"/work/sites/cvabc-desk.webp": {
+"w": 1440,
+"sm": "/work/sites/cvabc-desk.sm.webp",
+"smw": 828
+},
+"/work/sites/cvabc-m1.webp": {
+"w": 600,
+"sm": "/work/sites/cvabc-m1.sm.webp",
+"smw": 420
+},
+"/work/sites/cvabc-m2.webp": {
+"w": 600,
+"sm": "/work/sites/cvabc-m2.sm.webp",
+"smw": 420
+},
+"/work/sites/fgp-desk.webp": {
+"w": 1440,
+"sm": "/work/sites/fgp-desk.sm.webp",
+"smw": 828
+},
+"/work/sites/fgp-m1.webp": {
+"w": 600,
+"sm": "/work/sites/fgp-m1.sm.webp",
+"smw": 420
+},
+"/work/sites/fgp-m2.webp": {
+"w": 600,
+"sm": "/work/sites/fgp-m2.sm.webp",
+"smw": 420
+},
+"/work/sites/lovedental-desk.webp": {
+"w": 1440,
+"sm": "/work/sites/lovedental-desk.sm.webp",
+"smw": 828
+},
+"/work/sites/lovedental-m1.webp": {
+"w": 600,
+"sm": "/work/sites/lovedental-m1.sm.webp",
+"smw": 420
+},
+"/work/sites/lovedental-m2.webp": {
+"w": 600,
+"sm": "/work/sites/lovedental-m2.sm.webp",
+"smw": 420
+},
+"/work/sites/loveheals-desk.webp": {
+"w": 1440,
+"sm": "/work/sites/loveheals-desk.sm.webp",
+"smw": 828
+},
+"/work/social/pfh-social.webp": {
+"w": 1000,
+"sm": "/work/social/pfh-social.sm.webp",
+"smw": 828
+},
+"/work/web/msg-screen.webp": {
+"w": 1400,
+"sm": "/work/web/msg-screen.sm.webp",
+"smw": 828
+},
+"/work/web/pfh-devices.webp": {
+"w": 1600,
+"sm": "/work/web/pfh-devices.sm.webp",
+"smw": 828
+},
+"/work/web/pfh-screen.webp": {
+"w": 1400,
+"sm": "/work/web/pfh-screen.sm.webp",
+"smw": 828
+},
+"/work/web/rsp-pages.webp": {
+"w": 1600,
+"sm": "/work/web/rsp-pages.sm.webp",
+"smw": 828
+},
+"/work/web/sapps-screen.webp": {
+"w": 1400,
+"sm": "/work/web/sapps-screen.sm.webp",
+"smw": 828
+}
+}
