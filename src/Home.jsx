@@ -499,6 +499,119 @@ function Work() {
 }
 
 /* =================================================================== */
+/* SITES WE'VE BUILT                                                   */
+/* =================================================================== */
+
+const BUILT = [
+  {
+    name: "Intelligent Harvest", kind: "Agtech · Our founder's company", url: "https://www.intelligentharvest.us", domain: "intelligentharvest.us",
+    line: "Greenhouses that grow food for their towns on the heat a data center throws away. One site that has to speak to three readers at once: the town official, the neighbor and the data center operator.",
+    desk: "built/ih-desk", phone: "built/ih-m1",
+  },
+  {
+    name: "Strategic Doers Group", kind: "Peer advisory & coaching", url: "https://strategicdoersgroup.com", domain: "strategicdoersgroup.com",
+    line: "A leadership program for business owners. One clear promise up top, then a straight path to a first visit.",
+    desk: "built/sdg-desk", phone: "built/sdg-m1",
+  },
+  {
+    name: "Fiduciary Growth Partners", kind: "Financial services", url: "https://fiduciarygrowthpartners.com", domain: "fiduciarygrowthpartners.com",
+    line: "Consultants to banks and advisory firms. The homepage opens like a memo, because that's how their clients read.",
+    desk: "built/fgp-desk", phone: "built/fgp-m1",
+  },
+  {
+    name: "Living Forward", kind: "Coaching practice", url: "https://living-forward.com", domain: "living-forward.com",
+    line: "Coaching for life after loss. A calm site, a journal she publishes herself and a quiz that leads to a free call.",
+    desk: "lf/site-desktop", phone: "lf/m1",
+  },
+  {
+    name: "The Social Buzz Lab", kind: "Marketing agency", url: "https://webuildbuzz.com", domain: "webuildbuzz.com",
+    line: "A marketing agency with a friendly face up top, bold color and a short line to booking a consultation.",
+    desk: "built/buzz-desk", phone: "built/buzz-m1",
+  },
+]
+
+/* A phone that keeps its shape at any width, for tucking into the corner of a browser frame. */
+function MiniPhone({ src, alt }) {
+  return (
+    <div className="relative bg-[#0b0b0b] p-[4.5%] shadow-[0_24px_50px_-12px_rgba(0,0,0,0.85)] ring-1 ring-white/15" style={{ borderRadius: "17% / 8%" }}>
+      <div className="absolute left-1/2 top-[3.2%] z-10 aspect-[4/1] w-[34%] -translate-x-1/2 rounded-full bg-black" />
+      <img src={src} alt={alt} loading="lazy" width={600} height={1298} className="block aspect-[390/844] w-full object-cover object-top" style={{ borderRadius: "13% / 6%" }} />
+    </div>
+  )
+}
+
+function SiteShot({ site }) {
+  return (
+    <div className="relative pb-[7%] pr-[3%]">
+      <Browser url={site.domain}>
+        <img src={`${W}${site.desk}.webp`} alt={`${site.name} website on a desktop`} loading="lazy" width={1440} height={900} className="block aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.015]" />
+      </Browser>
+      <div className="absolute bottom-0 right-0 w-[21%] transition duration-500 group-hover:-translate-y-1.5">
+        <MiniPhone src={`${W}${site.phone}.webp`} alt={`${site.name} website on a phone`} />
+      </div>
+    </div>
+  )
+}
+
+const Visit = ({ domain }) => (
+  <span className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-bold text-white underline decoration-white/30 underline-offset-4 transition group-hover:decoration-[#F05A28]">
+    Visit {domain} <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+  </span>
+)
+
+function Built() {
+  const [lead, ...rest] = BUILT
+  const card = "group block rounded-3xl border border-white/10 bg-white/[0.03] transition duration-300 hover:-translate-y-1 hover:border-[#F05A28]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F05A28]"
+  const link = { target: "_blank", rel: "noopener noreferrer" }
+  return (
+    <Section id="sites">
+      <Reveal>
+        <Eyebrow>Sites we've built</Eyebrow>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+          <H2>
+            Don't take our word for it.
+            <br />
+            <Flame>Go click around.</Flame>
+          </H2>
+          <p className="text-[16px] leading-7 text-white/65">Five sites we built, live right now. Each one opens in a new tab, so poke at them on your phone and on your laptop.</p>
+        </div>
+      </Reveal>
+
+      <Reveal delay={0.05} className="mt-12">
+        <a href={lead.url} {...link} className={`${card} relative overflow-hidden p-5 sm:p-8 lg:p-10`}>
+          <div className="pointer-events-none absolute -left-24 top-1/2 h-[70%] w-[55%] -translate-y-1/2 rounded-full opacity-[0.16] blur-[90px]" style={{ backgroundImage: FLAME }} />
+          <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+            <SiteShot site={lead} />
+            <div className="min-w-0">
+              <div className="text-[13px] font-bold text-[#F5A623]">{lead.kind}</div>
+              <h3 className={`${display} mt-2 text-[clamp(24px,6.4vw,36px)] font-black uppercase leading-[1.04] tracking-tight text-white`}>{lead.name}</h3>
+              <p className="mt-4 text-[16px] leading-7 text-white/70">{lead.line}</p>
+              <div className="mt-4"><Visit domain={lead.domain} /></div>
+            </div>
+          </div>
+        </a>
+      </Reveal>
+
+      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+        {rest.map((s, i) => (
+          <Reveal key={s.name} delay={(i % 2) * 0.06}>
+            <a href={s.url} {...link} className={`${card} flex h-full flex-col p-5 sm:p-7`}>
+              <SiteShot site={s} />
+              <div className="mt-6 flex flex-1 flex-col">
+                <div className="text-[13px] font-bold text-[#F5A623]">{s.kind}</div>
+                <h3 className={`${display} mt-1.5 text-[20px] font-black uppercase leading-tight tracking-tight text-white sm:text-[22px]`}>{s.name}</h3>
+                <p className="mt-3 flex-1 text-[15px] leading-6 text-white/70">{s.line}</p>
+                <div className="mt-3"><Visit domain={s.domain} /></div>
+              </div>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+/* =================================================================== */
 /* SCRLSITE                                                            */
 /* =================================================================== */
 
@@ -900,7 +1013,7 @@ function Community() {
   const cards = [
     { img: W + "sites/cvabc-flyer.webp", t: "Community Champions", s: "Central Virginia Business Coalition", d: "A back-to-school fair celebrating the organizations that help local families thrive. Flyer and event site.", href: null },
     { img: W + "loveheals/logo.webp", t: "Love Heals", s: "Lynchburg", d: "Live music and real stories for families walking through hardship. Brand, merch and a front door to their app.", href: null },
-    { img: W + "community/ih-desk.webp", t: "Intelligent Harvest", s: "Our founder's agtech company", d: "Greenhouses that grow food for their towns with heat data centers throw away. Brand, sites and the team's whole app suite.", href: "https://intelligentharvest.us" },
+    { img: W + "built/ih-desk.webp", t: "Intelligent Harvest", s: "Our founder's agtech company", d: "Greenhouses that grow food for their towns with heat data centers throw away. Brand, sites and the team's whole app suite.", href: "https://intelligentharvest.us" },
     { img: W + "community/asc-desk.webp", t: "Arts Sustainability Coalition", s: "A living wage for artists", d: "Pay transparency and fair-pay advocacy for working singers and artists. Identity and site.", href: "https://sustainablearts.org" },
   ]
   return (
@@ -1256,6 +1369,7 @@ export default function Home() {
         <Doors />
         <GSS />
         <Work />
+        <Built />
         <Scrlsite />
         <Brand />
         <Pricing />
