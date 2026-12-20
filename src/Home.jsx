@@ -345,6 +345,29 @@ function GSS() {
 
 const CASES = [
   {
+    key: "ih",
+    name: "Intelligent Harvest",
+    kind: "Agtech · Brand, website & team apps",
+    title: <>A big idea <Flame>a whole town can follow.</Flame></>,
+    summary: (
+      <>
+        Intelligent Harvest, our founder's agtech company, builds greenhouses beside data centers and grows food for the
+        host town on heat that would otherwise be thrown away. That takes some explaining. We built the brand and{" "}
+        <strong className="text-white">intelligentharvest.us</strong> so a resident, a town official and a data center
+        developer each find their own door in a few seconds.
+      </>
+    ),
+    did: ["Brand identity", "Website", "Farm-by-farm town numbers", "Team app suite"],
+    phones: [W + "built/ih-m1.webp", W + "built/ih-m2.webp"],
+    link: ["https://www.intelligentharvest.us", "Visit intelligentharvest.us"],
+    gallery: [
+      { label: "Homepage", src: W + "built/ih-desk.webp", caption: "The homepage: the whole idea in two lines, and a door for each reader." },
+      { label: "The numbers", src: W + "built/ih-town.webp", caption: "What one five-acre farm brings to a town, with a switch for two farms or three." },
+      { label: "How it works", src: W + "built/ih-how.webp", caption: "Three steps and one drawing. No engineering degree required." },
+      { label: "Three doors", src: W + "built/ih-doors.webp", caption: "Residents, officials and developers each get their own way in." },
+    ],
+  },
+  {
     key: "lf",
     name: "Living Forward",
     kind: "Coaching practice · Brand photography, website, CRM & email",
@@ -446,7 +469,7 @@ function Work() {
             <br />
             <Flame>when we got there.</Flame>
           </H2>
-          <p className="text-[16px] leading-7 text-white/65">Four recent projects, start to finish. Pick one.</p>
+          <p className="text-[16px] leading-7 text-white/65">Five recent projects, start to finish. Pick one.</p>
         </div>
         <div className="mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="tablist" aria-label="Case studies">
           {CASES.map((x, i) => (
@@ -506,27 +529,27 @@ const BUILT = [
   {
     name: "Intelligent Harvest", kind: "Agtech · Our founder's company", url: "https://www.intelligentharvest.us", domain: "intelligentharvest.us",
     line: "Greenhouses that grow food for their towns on the heat a data center throws away. One site that has to speak to three readers at once: the town official, the neighbor and the data center operator.",
-    desk: "built/ih-desk", phone: "built/ih-m1",
+    img: "ih",
   },
   {
     name: "Strategic Doers Group", kind: "Peer advisory & coaching", url: "https://strategicdoersgroup.com", domain: "strategicdoersgroup.com",
     line: "A leadership program for business owners. One clear promise up top, then a straight path to a first visit.",
-    desk: "built/sdg-desk", phone: "built/sdg-m1",
+    img: "sdg",
   },
   {
     name: "Fiduciary Growth Partners", kind: "Financial services", url: "https://fiduciarygrowthpartners.com", domain: "fiduciarygrowthpartners.com",
     line: "Consultants to banks and advisory firms. The homepage opens like a memo, because that's how their clients read.",
-    desk: "built/fgp-desk", phone: "built/fgp-m1",
+    img: "fgp",
   },
   {
     name: "Living Forward", kind: "Coaching practice", url: "https://living-forward.com", domain: "living-forward.com",
     line: "Coaching for life after loss. A calm site, a journal she publishes herself and a quiz that leads to a free call.",
-    desk: "lf/site-desktop", phone: "lf/m1",
+    img: "lf",
   },
   {
     name: "The Social Buzz Lab", kind: "Marketing agency", url: "https://webuildbuzz.com", domain: "webuildbuzz.com",
     line: "A marketing agency with a friendly face up top, bold color and a short line to booking a consultation.",
-    desk: "built/buzz-desk", phone: "built/buzz-m1",
+    img: "buzz",
   },
 ]
 
@@ -535,19 +558,21 @@ function MiniPhone({ src, alt }) {
   return (
     <div className="relative bg-[#0b0b0b] p-[4.5%] shadow-[0_24px_50px_-12px_rgba(0,0,0,0.85)] ring-1 ring-white/15" style={{ borderRadius: "17% / 8%" }}>
       <div className="absolute left-1/2 top-[3.2%] z-10 aspect-[4/1] w-[34%] -translate-x-1/2 rounded-full bg-black" />
-      <img src={src} alt={alt} loading="lazy" width={600} height={1298} className="block aspect-[390/844] w-full object-cover object-top" style={{ borderRadius: "13% / 6%" }} />
+      <img src={src} alt={alt} decoding="async" width={300} height={649} className="block aspect-[390/844] w-full bg-[#1c1c1c] object-cover object-top" style={{ borderRadius: "13% / 6%" }} />
     </div>
   )
 }
 
-function SiteShot({ site }) {
+/* These load with the page, not on scroll, in sizes cut for the frame they sit in. */
+function SiteShot({ site, sizes }) {
+  const b = `${W}built/${site.img}`
   return (
     <div className="relative pb-[7%] pr-[3%]">
       <Browser url={site.domain}>
-        <img src={`${W}${site.desk}.webp`} alt={`${site.name} website on a desktop`} loading="lazy" width={1440} height={900} className="block aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.015]" />
+        <img src={`${b}-desk-720.webp`} srcSet={`${b}-desk-720.webp 720w, ${b}-desk-1200.webp 1200w`} sizes={sizes} alt={`${site.name} website on a desktop`} decoding="async" width={1200} height={750} className="block aspect-[16/10] w-full bg-[#1c1c1c] object-cover object-top transition duration-500 group-hover:scale-[1.015]" />
       </Browser>
       <div className="absolute bottom-0 right-0 w-[21%] transition duration-500 group-hover:-translate-y-1.5">
-        <MiniPhone src={`${W}${site.phone}.webp`} alt={`${site.name} website on a phone`} />
+        <MiniPhone src={`${b}-phone-300.webp`} alt={`${site.name} website on a phone`} />
       </div>
     </div>
   )
@@ -581,7 +606,7 @@ function Built() {
         <a href={lead.url} {...link} className={`${card} relative overflow-hidden p-5 sm:p-8 lg:p-10`}>
           <div className="pointer-events-none absolute -left-24 top-1/2 h-[70%] w-[55%] -translate-y-1/2 rounded-full opacity-[0.16] blur-[90px]" style={{ backgroundImage: FLAME }} />
           <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
-            <SiteShot site={lead} />
+            <SiteShot site={lead} sizes="(min-width: 1024px) 680px, 92vw" />
             <div className="min-w-0">
               <div className="text-[13px] font-bold text-[#F5A623]">{lead.kind}</div>
               <h3 className={`${display} mt-2 text-[clamp(24px,6.4vw,36px)] font-black uppercase leading-[1.04] tracking-tight text-white`}>{lead.name}</h3>
@@ -596,7 +621,7 @@ function Built() {
         {rest.map((s, i) => (
           <Reveal key={s.name} delay={(i % 2) * 0.06}>
             <a href={s.url} {...link} className={`${card} flex h-full flex-col p-5 sm:p-7`}>
-              <SiteShot site={s} />
+              <SiteShot site={s} sizes="(min-width: 768px) 540px, 92vw" />
               <div className="mt-6 flex flex-1 flex-col">
                 <div className="text-[13px] font-bold text-[#F5A623]">{s.kind}</div>
                 <h3 className={`${display} mt-1.5 text-[20px] font-black uppercase leading-tight tracking-tight text-white sm:text-[22px]`}>{s.name}</h3>
